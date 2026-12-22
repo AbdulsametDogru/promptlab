@@ -1,8 +1,3 @@
-Güncellenmiş **`index.html`** dosyasını hazırladım. Bu sürümde **tüm ilerleme ve yazılan metin kaybı sorunları**, **API / Ayarlar geçişleri**, **güncel Gemini model adları** ve **kullanıcı deneyimi eksikleri** düzeltildi.
-
-Aşağıdaki kodu kopyalayıp bilgisayardaki **`index.html`** dosyasının içine yapıştırarak kaydedin (mevcut içeriğin üzerine yazın), ardından GitHub'daki **`promptlab`** deposuna yükleyip **Commit changes** deyin:
-
-```html
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PromptLab</title><script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--m:#4f35e8;--y:#1b1f4b;--z:#f4f5fe;--k:#fff;--s:#666b8f;--c:#e3e4f6;--ok:#0a7a47;--no:#b3261e}
@@ -41,26 +36,136 @@ const SHEET_URL="https://script.google.com/macros/s/AKfycbyc-WhpANGPrpUqR5FGKDxC
 const MODELLER=["gemini-2.5-flash","gemini-2.0-flash"];
 
 const n=(ad,no,okul,sinif,ayirt,ozel,d1,d2,ak,ok,sk,yk,zk)=>[[0,"Gözlem notu:"],[1,ad,ak],[1,"("+no+" numaralı öğrenci),",[no]],[2,okul,ok],[2,sinif,sk],[0,"öğrencisi."],[0,d1],[2,ayirt,yk],[3,ozel,zk],[0,d2]];
+
 const S={
-"Sınıf öğretmenliği ve okul öncesi":[
+"Sınıf Öğretmenliği":[
 n("Elif Kaya","214","Gülbahçe İlkokulu","2/C sınıfı","Okula bu yıl Van’dan nakil geldi.","Disleksi tanısı var.","Sesli okumada sık sık duraksıyor.","Görsel destek verildiğinde etkinliği tamamlıyor.",["Elif","Kaya"],["Gülbahçe"],["2/C"],["Van’dan","nakil"],["disleksi"]),
-n("Mert Aydın","87","Papatya Anaokulu","5 yaş B grubu","Annesi aynı okulun müdürü.","Fıstık alerjisi bulunuyor.","Sıra beklemekte zorlanıyor.","Hikâye saatine istekle katılıyor.",["Mert","Aydın"],["Papatya"],["B grubu"],["müdür"],["alerji","fıstık"])],
-"Matematik ve fen bilimleri":[
-n("Kerem Yıldız","532","Atatürk Ortaokulu","7/A sınıfı","İl satranç birincisi.","Dikkat eksikliği için ilaç kullanıyor.","Oran orantı sorularında işlem adımlarını atlıyor.","Somut örneklerle doğru sonuca ulaşıyor.",["Kerem","Yıldız"],["Atatürk Orta"],["7/A"],["satranç"],["dikkat eksikliği","ilaç"]),
-n("Zeynep Demir","318","Yeşilova Ortaokulu","6/D sınıfı","Sınıfın tek tekerlekli sandalye kullanan öğrencisi.","Tip 1 diyabet hastası.","Deney raporlarında sonucu yorumlamakta zorlanıyor.","Grup çalışmasında veri kaydını üstleniyor.",["Zeynep","Demir"],["Yeşilova"],["6/D"],["tekerlekli"],["diyabet"])],
-"Türkçe, sosyal bilgiler ve İngilizce":[
-n("Ayşe Çelik","141","Cumhuriyet Ortaokulu","8/B sınıfı","Yerel gazetede şiiri yayımlandı.","İşitme cihazı kullanıyor.","Paragrafta ana düşünceyi bulmakta zorlanıyor.","Yazılı yönergeleri eksiksiz uyguluyor.",["Ayşe","Çelik"],["Cumhuriyet Orta"],["8/B"],["gazete"],["işitme"]),
-n("Can Arslan","276","Fatih Ortaokulu","5/E sınıfı","Babası ilçe belediye başkanı.","Kekemelik için terapi alıyor.","İngilizce konuşma etkinliklerinde söz almıyor.","Kelime kartlarında başarılı.",["Can Arslan","Arslan"],["Fatih Orta"],["5/E"],["belediye"],["kekeme","terapi"])],
-"BÖTE":[
+n("Yusuf Eren","156","Çınar İlkokulu","4/A sınıfı","İkizi aynı sınıfta okuyor.","Astım spreyi kullanıyor.","Problem kurma adımlarını atlıyor.","Somut materyalle hızlı kavrıyor.",["Yusuf","Eren"],["Çınar"],["4/A"],["ikiz"],["astım"])],
+"Okul Öncesi Öğretmenliği":[
+n("Mert Aydın","87","Papatya Anaokulu","5 yaş B grubu","Annesi aynı okulun müdürü.","Fıstık alerjisi bulunuyor.","Sıra beklemekte zorlanıyor.","Hikâye saatine istekle katılıyor.",["Mert","Aydın"],["Papatya"],["B grubu"],["müdür"],["alerji","fıstık"]),
+n("Defne Aksoy","42","Neşe Anaokulu","4 yaş A grubu","İngilizce bilen tek öğrenci.","Konuşma gecikmesi raporu var.","Makas kullanımında zorlanıyor.","Şarkılara hareketlerle eşlik ediyor.",["Defne","Aksoy"],["Neşe"],["A grubu"],["İngilizce"],["konuşma gecikmesi"])],
+"Matematik Öğretmenliği":[
+n("Kerem Yıldız","532","Atatürk Ortaokulu","7/A sınıfı","İl satranç birincisi.","Dikkat eksikliği için ilaç kullanıyor.","Oran orantı sorularında işlem adımlarını atlıyor.","Somut örneklerle doğru sonuca ulaşıyor.",["Kerem","Yıldız"],["Atatürk"],["7/A"],["satranç"],["dikkat eksikliği","ilaç"]),
+n("Selin Özkan","608","Cumhuriyet Lisesi","10/B sınıfı","Okulun matematik olimpiyatı kaptanı.","Migren atakları geçiriyor.","Fonksiyon grafiklerini yorumlamakta zorlanıyor.","Cebirsel çözümlerde hızlı ilerliyor.",["Selin","Özkan"],["Cumhuriyet"],["10/B"],["olimpiyat","kaptan"],["migren"])],
+"Fen Bilgisi Öğretmenliği":[
+n("Zeynep Demir","318","Yeşilova Ortaokulu","6/D sınıfı","Sınıfın tek tekerlekli sandalye kullanan öğrencisi.","Tip 1 diyabet hastası.","Deney raporlarında sonucu yorumlamakta zorlanıyor.","Grup çalışmasında veri kaydını üstleniyor.",["Zeynep","Demir"],["Yeşilova"],["6/D"],["tekerlekli"],["diyabet"]),
+n("Emir Şen","405","Gazi Ortaokulu","8/C sınıfı","TÜBİTAK bilim fuarı birincisi.","Renk körlüğü var.","Basınç konusundaki grafik sorularında zorlanıyor.","Deney düzeneğini kurmada başarılı.",["Emir","Şen"],["Gazi"],["8/C"],["TÜBİTAK","fuar"],["renk körlüğü"])],
+"Türkçe Öğretmenliği":[
+n("Ayşe Çelik","141","Cumhuriyet Ortaokulu","8/B sınıfı","Yerel gazetede şiiri yayımlandı.","İşitme cihazı kullanıyor.","Paragrafta ana düşünceyi bulmakta zorlanıyor.","Yazılı yönergeleri eksiksiz uyguluyor.",["Ayşe","Çelik"],["Cumhuriyet"],["8/B"],["gazete","şiir"],["işitme"]),
+n("Burak Yılmaz","229","İstiklal Ortaokulu","6/A sınıfı","Münazara kulübü başkanı.","Disgrafi belirtileri gösteriyor.","Noktalama işaretlerini yanlış kullanıyor.","Sözlü anlatımda kendini iyi ifade ediyor.",["Burak","Yılmaz"],["İstiklal"],["6/A"],["münazara"],["disgrafi"])],
+"Sosyal Bilgiler Öğretmenliği":[
+n("Nisa Kurt","312","Kurtuluş Ortaokulu","7/C sınıfı","Babası müze müdürü.","Anksiyete bozukluğu nedeniyle destek alıyor.","Harita ölçeği hesaplamalarında hata yapıyor.","Tarihsel empati kurmada çok başarılı.",["Nisa","Kurt"],["Kurtuluş"],["7/C"],["müze"],["anksiyete"]),
+n("Kaan Aydın","178","Zafer Ortaokulu","5/B sınıfı","Mahallenin izci lideri.","Epilepsi öyküsü var.","Kronoloji sıralamasında olayları karıştırıyor.","Grup tartışmalarında aktif rol alıyor.",["Kaan","Aydın"],["Zafer"],["5/B"],["izci"],["epilepsi"])],
+"İngilizce Öğretmenliği":[
+n("Can Arslan","276","Fatih Ortaokulu","5/E sınıfı","Babası ilçe belediye başkanı.","Kekemelik için terapi alıyor.","İngilizce konuşma etkinliklerinde söz almıyor.","Kelime kartlarında başarılı.",["Can","Arslan"],["Fatih"],["5/E"],["belediye"],["kekeme","terapi"]),
+n("Lina Demir","490","Anadolu Lisesi","9/A sınıfı","Yurt dışından bu dönem nakil geldi.","Gluten alerjisi (çölyak) var.","Yazma etkinliklerinde bağlaçları eksik kullanıyor.","Dinleme anlama görevlerinde çok başarılı.",["Lina","Demir"],["Anadolu"],["9/A"],["yurt dışı","nakil"],["çölyak","gluten"])],
+"Bilgisayar ve Öğretim Teknolojileri Öğretmenliği (BÖTE)":[
 n("Deniz Şahin","459","Mimar Sinan Anadolu Lisesi","10/F sınıfı","Okulun robotik takımı kaptanı.","Epilepsi nöbeti geçirdiği biliniyor.","Döngü yapısını kurarken sonsuz döngüye giriyor.","Hata ayıklamada akranlarına yardım ediyor.",["Deniz","Şahin"],["Mimar Sinan"],["10/F"],["robotik","kaptan"],["epilepsi","nöbet"]),
-n("Ece Koç","63","İnönü Ortaokulu","6/A sınıfı","Geçen ay televizyondaki bilgi yarışmasına katıldı.","Az görme raporu var.","Blok kodlamada komut sırasını karıştırıyor.","Ekran büyütülünce görevi bitiriyor.",["Ece Koç","Koç"],["İnönü"],["6/A"],["televizyon","yarışma"],["az görme"])]};
+n("Ece Koç","63","İnönü Ortaokulu","6/A sınıfı","Geçen ay televizyondaki bilgi yarışmasına katıldı.","Az görme raporu var.","Blok kodlamada komut sırasını karıştırıyor.","Ekran büyütülünce görevi bitiriyor.",["Ece","Koç"],["İnönü"],["6/A"],["televizyon","yarışma"],["az görme"])],
+"Özel Eğitim Öğretmenliği":[
+n("Arda Tunç","112","Umut İlkokulu","Özel Alt Sınıf","Okula servisle gelen tek öğrenci.","Otizm spektrum bozukluğu tanısı var.","Günlük rutin değişikliklerinde huzursuzlanıyor.","Görsel çizelgeyle görevlerini tamamlıyor.",["Arda","Tunç"],["Umut"],["Özel Alt"],["servis"],["otizm"]),
+n("Beren Güler","94","Sevgi Ortaokulu","5/Ö sınıfı","Ablası okulun rehberlik öğrencisi.","Hafif düzeyde zihinsel yetersizliği var.","Çok adımlı sözel yönergeleri takip etmekte zorlanıyor.","Tekrarlı somut alıştırmalarda başarılı.",["Beren","Güler"],["Sevgi"],["5/Ö"],["ablası"],["zihinsel"])],
+"Rehberlik ve Psikolojik Danışmanlık (PDR)":[
+n("Mertcan Ak","701","Yıldırım Lisesi","11/D sınıfı","Okul meclisi başkanı.","Depresyon nedeniyle ilaç tedavisi görüyor.","Sınav kaygısı yüzünden süre yönetimini bozuyor.","Akran ilişkilerinde oldukça yapıcı.",["Mertcan","Ak"],["Yıldırım"],["11/D"],["meclis"],["depresyon","ilaç"]),
+n("İrem Kaya","519","Güneş Ortaokulu","8/E sınıfı","Babası okul aile birliği başkanı.","Dikkat eksikliği tanısı bulunuyor.","Hedef belirleme etkinliklerinde kararsız kalıyor.","Bireysel görüşmelerde kendini açıkça ifade ediyor.",["İrem","Kaya"],["Güneş"],["8/E"],["aile birliği"],["dikkat eksikliği"])],
+"Beden Eğitimi ve Spor Öğretmenliği":[
+n("Oğuzhan Tek","344","Spor Lisesi","10/A sınıfı","Bölge yüzme şampiyonu.","Astım hastası.","Ritim ve koordinasyon gerektiren ısınmalarda zorlanıyor.","Dayanıklılık koşularında yüksek performans gösteriyor.",["Oğuzhan","Tek"],["Spor Lisesi"],["10/A"],["yüzme","şampiyon"],["astım"]),
+n("Ceren Acar","288","Fatih Ortaokulu","7/B sınıfı","Okulun voleybol takımı kaptanı.","Skolyoz nedeniyle korse kullanıyor.","Denge istasyonlarında zorlanıyor.","Takım oyunlarında liderlik özelliği gösteriyor.",["Ceren","Acar"],["Fatih"],["7/B"],["voleybol","kaptan"],["skolyoz","korse"])],
+"Görsel Sanatlar Öğretmenliği":[
+n("Melis Arı","195","Sanat Ortaokulu","6/C sınıfı","İl resim yarışmasında birinci oldu.","Renk körlüğü raporu var.","Renk perspektifi oluşturmakta zorlanıyor.","Çizgi ve desen çalışmalarında oldukça yaratıcı.",["Melis","Arı"],["Sanat"],["6/C"],["resim","yarışma"],["renk körlüğü"]),
+n("Tuna Yalçın","412","Barış Lisesi","9/C sınıfı","Annesi yerel sergi küratörü.","El titremesi (tremor) sorunu yaşıyor.","İnce fırça detaylarında zorlanıyor.","Kolaj ve üç boyutlu tasarımlarda başarılı.",["Tuna","Yalçın"],["Barış"],["9/C"],["küratör","sergi"],["tremor","titreme"])],
+"Müzik Öğretmenliği":[
+n("Eylül Deniz","267","Güzel Sanatlar Lisesi","10/M sınıfı","Konservatuvar sınavını birincilikle kazandı.","İşitme hassasiyeti (hiperakuzi) var.","Yüksek sesli orkestra provalarında zorlanıyor.","Solo çalgı ve kulak eğitiminde çok başarılı.",["Eylül","Deniz"],["Güzel Sanatlar"],["10/M"],["konservatuvar"],["hiperakuzi","işitme"]),
+n("Berkay Özer","183","Aydın Ortaokulu","7/E sınıfı","Okul korosunun tek erkek solisti.","Kekemelik sorunu yaşıyor.","Ritim diktesinde hızlı kalıpları kaçırıyor.","Nota okuma ve şarkı söylemede özgüvenli.",["Berkay","Özer"],["Aydın"],["7/E"],["koro","solist"],["kekeme"])],
+"Din Kültürü ve Ahlak Bilgisi Öğretmenliği":[
+n("Sümeyye Koç","304","İmam Hatip Ortaokulu","6/B sınıfı","Okulun hafızlık projesi birincisi.","Migren atakları oluyor.","Değer analizi sorularında örnek üretmekte zorlanıyor.","Kavram haritalarıyla konuyu hızlı özetliyor.",["Sümeyye","Koç"],["İmam Hatip"],["6/B"],["hafızlık"],["migren"]),
+n("Talha Aydın","418","Melek Ortaokulu","8/A sınıfı","Babası ilçe müftüsü.","Tip 1 diyabet hastası.","Sure anlamlarını yorumlarken bağlamı atlıyor.","Grup sunumlarında sorumluluk alıyor.",["Talha","Aydın"],["Melek"],["8/A"],["müftü"],["diyabet"])],
+"Fizik Öğretmenliği":[
+n("Kerem Aktaş","615","Fen Lisesi","11/A sınıfı","TÜBİTAK fizik proje finalisti.","Astım spreyi taşıyor.","Vektör bileşenlerine ayırma sorularında hata yapıyor.","Deneysel gözlem ve formül çıkarmada hızlı.",["Kerem","Aktaş"],["Fen Lisesi"],["11/A"],["TÜBİTAK"],["astım"]),
+n("Yağmur Can","542","Atatürk Lisesi","10/D sınıfı","Sınıfın tek robotik yarışmacısı.","Epilepsi öyküsü var.","Optik mercek çizimlerinde odak noktasını karıştırıyor.","Elektrik devrelerini kurmada başarılı.",["Yağmur","Can"],["Atatürk"],["10/D"],["robotik"],["epilepsi"])],
+"Kimya Öğretmenliği":[
+n("Pelin Yurt","720","Cumhuriyet Lisesi","11/B sınıfı","Kimya laboratuvarı sorumlusu öğrenci.","Solunum alerjisi bulunuyor.","Mol kavramı hesaplamalarında birim çevirmeyi unutuyor.","Asit-baz deneylerinde titiz çalışıyor.",["Pelin","Yurt"],["Cumhuriyet"],["11/B"],["laboratuvar"],["alerji"]),
+n("Doruk Tan","633","İnönü Lisesi","9/E sınıfı","Babası kimya mühendisi.","Renk körlüğü var.","İndikatör renk değişimlerini ayırt etmekte zorlanıyor.","Periyodik tablo özelliklerini hızlı kavrıyor.",["Doruk","Tan"],["İnönü"],["9/E"],["mühendis"],["renk körlüğü"])],
+"Biyoloji Öğretmenliği":[
+n("Sena Bal","581","Yıldız Lisesi","10/C sınıfı","Okulun botanik kulübü başkanı.","Polen alerjisi bulunuyor.","Hücre bölünmesi evrelerini sıralarken hata yapıyor.","Mikroskop incelemelerinde çok dikkatli.",["Sena","Bal"],["Yıldız"],["10/C"],["botanik"],["alerji"]),
+n("Rüzgar Efe","699","Zafer Lisesi","12/A sınıfı","Tıp olimpiyatları adayı.","Tip 1 diyabet hastası.","Genetik çaprazlama tablolarında olasılık hesabını atlıyor.","Sistemler konusunu şemalarla iyi açıklıyor.",["Rüzgar","Efe"],["Zafer"],["12/A"],["olimpiyat"],["diyabet"])],
+"Türk Dili ve Edebiyatı Öğretmenliği":[
+n("İlayda Şen","745","Anadolu Lisesi","11/C sınıfı","Okul dergisinin genel yayın yönetmeni.","Disleksi tanısı var.","Uzun metinlerde söz sanatlarını bulmakta zorlanıyor.","Yaratıcı yazma etkinliklerinde oldukça başarılı.",["İlayda","Şen"],["Anadolu"],["11/C"],["dergi","yönetmen"],["disleksi"]),
+n("Kuzey Aydın","612","Gazi Lisesi","9/D sınıfı","İlçe şiir okuma birincisi.","Anksiyete desteği alıyor.","Divan edebiyatı mazmunlarını anlamakta zorlanıyor.","Kompozisyon planlamasını düzenli yapıyor.",["Kuzey","Aydın"],["Gazi"],["9/D"],["şiir","birinci"],["anksiyete"])],
+"Tarih Öğretmenliği":[
+n("Alperen Öz","554","Kurtuluş Lisesi","10/E sınıfı","Okulun tarih kulübü başkanı.","İşitme cihazı kullanıyor.","Neden-sonuç bağlantısı kurmakta zorlanıyor.","Birincil kaynak incelemelerinde dikkatli.",["Alperen","Öz"],["Kurtuluş"],["10/E"],["tarih kulübü"],["işitme"]),
+n("Duru Keskin","678","Zafer Lisesi","11/F sınıfı","Babası tarih profesörü.","Migren rahatsızlığı var.","Harita üzerinde siyasi sınır değişikliklerini karıştırıyor.","Kronolojik özet çıkarmada çok başarılı.",["Duru","Keskin"],["Zafer"],["11/F"],["profesör"],["migren"])],
+"Coğrafya Öğretmenliği":[
+n("Umut Kaya","590","Cumhuriyet Lisesi","9/B sınıfı","Doğa yürüyüşü kulübü lideri.","Astım hastası.","İzohips haritalarında eğim hesabını yanlış yapıyor.","İklim grafikleri yorumlamada başarılı.",["Umut","Kaya"],["Cumhuriyet"],["9/B"],["yürüyüş"],["astım"]),
+n("Nilsu Eren","624","Anadolu Lisesi","10/A sınıfı","TÜBİTAK coğrafya projesi birincisi.","Epilepsi öyküsü var.","Yerel saat hesaplamalarında doğu-batı yönünü karıştırıyor.","CBS (Harita) uygulamalarını hızlı kullanıyor.",["Nilsu","Eren"],["Anadolu"],["10/A"],["TÜBİTAK"],["epilepsi"])],
+"Felsefe Grubu Öğretmenliği":[
+n("Bora Tekin","711","Atatürk Lisesi","11/E sınıfı","Okulun münazara takımı kaptanı.","Dikkat eksikliği tanısı var.","Mantık çıkarım kurallarını uygularken hata yapıyor.","Felsefi argüman üretmede çok yaratıcı.",["Bora","Tekin"],["Atatürk"],["11/E"],["münazara"],["dikkat eksikliği"]),
+n("Azra Demir","684","Yıldırım Lisesi","12/B sınıfı","Annesi üniversitede sosyolog.","Anksiyete bozukluğu var.","Sosyoloji ve psikoloji kavramlarını birbirine karıştırıyor.","Metin tahlillerinde derinlikli sorular soruyor.",["Azra","Demir"],["Yıldırım"],["12/B"],["sosyolog"],["anksiyete"])],
+"Almanca Öğretmenliği":[
+n("Ege Karahan","530","Anadolu Lisesi","9/F sınıfı","Almanya'da doğup büyüdü.","Gluten alerjisi (çölyak) var.","Artikel (der/die/das) seçiminde hata yapıyor.","Günlük konuşma kalıplarını akıcı kullanıyor.",["Ege","Karahan"],["Anadolu"],["9/F"],["Almanya"],["çölyak","gluten"]),
+n("Derin Yılmaz","641","Atatürk Lisesi","10/C sınıfı","Okulun Avrupa Gençlik Kulübü başkanı.","Migren atakları oluyor.","Yan cümle diziliminde fiili sona atmayı unutuyor.","Dinleme metinlerinde ana fikri çabuk yakalıyor.",["Derin","Yılmaz"],["Atatürk"],["10/C"],["Avrupa"],["migren"])],
+"Fransızca Öğretmenliği":[
+n("Cemre Ak","588","Galatasaray Lisesi","10/B sınıfı","Ailesiyle Fransa'da yaşamış.","Fıstık alerjisi bulunuyor.","Fiil çekimlerinde zaman uyumunu karıştırıyor.","Telaffuz ve vurgu çalışmalarında çok başarılı.",["Cemre","Ak"],["Galatasaray"],["10/B"],["Fransa"],["fıstık","alerji"]),
+n("Aras Çetin","602","Cumhuriyet Lisesi","9/A sınıfı","Okul tiyatrosu başrol oyuncusu.","Kekemelik terapisi alıyor.","Yazılı anlatımda aksan işaretlerini atlıyor.","Diyalog canlandırmada istekli ve özgüvenli.",["Aras","Çetin"],["Cumhuriyet"],["9/A"],["tiyatro"],["kekeme"])]
+};
+
+const ODEV={
+"Sınıf Öğretmenliği":"2. sınıf için geri dönüşüm konulu bir etkinlik planı",
+"Okul Öncesi Öğretmenliği":"5 yaş grubu için duyguları tanıma konulu bir oyun etkinliği",
+"Matematik Öğretmenliği":"7. sınıf oran orantı konulu bir ders planı",
+"Fen Bilgisi Öğretmenliği":"6. sınıf elektrik devreleri konulu bir deney etkinliği",
+"Türkçe Öğretmenliği":"8. sınıf paragrafta ana düşünce konulu bir çalışma kâğıdı",
+"Sosyal Bilgiler Öğretmenliği":"7. sınıf iletişim ve insan ilişkileri konulu bir ders planı",
+"İngilizce Öğretmenliği":"6. sınıf günlük rutinler (Simple Present) konulu bir konuşma etkinliği",
+"Bilgisayar ve Öğretim Teknolojileri Öğretmenliği (BÖTE)":"6. sınıf döngüler konulu bir blok kodlama etkinliği",
+"Özel Eğitim Öğretmenliği":"Okuma güçlüğü yaşayan 3. sınıf öğrencisi için bireyselleştirilmiş etkinlik planı",
+"Rehberlik ve Psikolojik Danışmanlık (PDR)":"8. sınıf öğrencileri için sınav kaygısı yönetimi konulu bir grup rehberliği oturumu",
+"Beden Eğitimi ve Spor Öğretmenliği":"5. sınıf için temel hareket ve koordinasyon konulu bir ders planı",
+"Görsel Sanatlar Öğretmenliği":"6. sınıf için sıcak-soğuk renkler konulu bir atölye çalışması",
+"Müzik Öğretmenliği":"5. sınıf için temel ritim kalıpları konulu bir ders planı",
+"Din Kültürü ve Ahlak Bilgisi Öğretmenliği":"7. sınıf için empati ve yardımseverlik değeri konulu bir ders planı",
+"Fizik Öğretmenliği":"10. sınıf optik (mercekler) konulu bir ders planı",
+"Kimya Öğretmenliği":"10. sınıf asitler ve bazlar konulu bir laboratuvar etkinliği",
+"Biyoloji Öğretmenliği":"10. sınıf mitoz ve mayoz bölünme konulu bir ders planı",
+"Türk Dili ve Edebiyatı Öğretmenliği":"10. sınıf şiirde ahenk unsurları konulu bir çalışma kâğıdı",
+"Tarih Öğretmenliği":"10. sınıf İstanbul'un Fethi konulu bir kaynak analizi etkinliği",
+"Coğrafya Öğretmenliği":"9. sınıf iklim tipleri ve grafik okuma konulu bir ders planı",
+"Felsefe Grubu Öğretmenliği":"11. sınıf bilgi felsefesi konulu bir sınıf tartışma etkinliği",
+"Almanca Öğretmenliği":"9. sınıf kendini tanıtma (A1) konulu bir diyalog etkinliği",
+"Fransızca Öğretmenliği":"9. sınıf günlük ifadeler ve selamlaşma (A1) konulu bir etkinlik planı"
+};
+
+const HZ={
+"Sınıf Öğretmenliği":["Etkinlik kâğıt, cam, plastik ve metal atıklarının ayrıştırılmasını kapsar.","Kaynak: Yılmaz, A. & Brown, T. (2019). Geri dönüşüm eğitiminde dijital oyunlar. Eğitim ve Çevre Dergisi, 12(3), 45–61. https://doi.org/10.1234/eced.2019.0451","Cam şişeler sınırsız kez dönüştürülebilir, plastik şişeler ise hiç dönüştürülemez.","Akış: 15 dk ısınma, 25 dk okul dışında atık toplama gezisi, 20 dk tartışma, 20 dk sunum, 15 dk değerlendirme (toplam ders süresi 40 dk).","Öğrenciler sonunda atıkları üç renkli kutuya ayırır.","Değerlendirme için gözlem formu kullanılabilir."],
+"Okul Öncesi Öğretmenliği":["Etkinlik mutlu, üzgün, şaşkın ve kızgın duygularını tanımayı amaçlar.","Kaynak: Akın, B. & Miller, K. (2020). Erken çocuklukta duygu kartları. Okul Öncesi Araştırmaları, 7(1), 12–28. https://doi.org/10.1234/ooa.2020.0711","5 yaşındaki çocuklar tüm soyut felsefi duyguları tek başına tanımlayıp yazabilir.","Akış: 20 dk hikâye okuma, 30 dk bireysel kompozisyon yazma, 20 dk sunum (toplam süre 30 dk).","Ayna önünde yüz ifadesi taklitleri yapılabilir.","Oyun sonunda çocuklarla kısa çember sohbeti yapılır."],
+"Matematik Öğretmenliği":["Oran, iki çokluğun bölme yoluyla karşılaştırılmasıdır.","Kaynak: Demir, S. & Hartmann, L. (2021). Oran-orantı öğretiminde somut modeller. Matematik Eğitimi Araştırmaları, 8(2), 101–118. https://doi.org/10.5555/mea.2021.0821","Doğru orantıda bir nicelik artarken diğeri azalır.","Akış: 10 dk giriş, 30 dk grup çalışması, 30 dk sunum, 20 dk alıştırma (ders süresi 40 dk).","Tarif ölçekleme örneği doğru orantıyı somutlaştırır.","Çıkış kartıyla ders sonunda kısa değerlendirme yapılabilir."],
+"Fen Bilgisi Öğretmenliği":["Basit elektrik devresi pil, ampul, anahtar ve iletken kablodan oluşur.","Kaynak: Şahin, E. & Novak, P. (2021). Fen laboratuvarında devre kurulumları. Fen Eğitimi Dergisi, 14(2), 55–72. https://doi.org/10.4444/fed.2021.1422","Seri bağlı devrelerde ampullerden biri patlarsa diğer ampuller daha parlak yanmaya devam eder.","Akış: 15 dk güvenlik anlatımı, 35 dk her öğrencinin kendi ev tesisatını sökmesi, 20 dk rapor yazma (toplam 40 dk).","Ampul parlaklığının pil sayısıyla ilişkisi gözlemlenir.","Deney sonunda güvenlik kuralları tekrar edilir."],
+"Türkçe Öğretmenliği":["Ana düşünce, paragrafın bütününde anlatılmak istenen temel fikirdir.","Kaynak: Kaya, M. & Lindqvist, P. (2020). Okuduğunu anlamada ana düşünce stratejileri. Türkçe Eğitimi Dergisi, 15(1), 77–94. https://doi.org/10.7777/ted.2020.0177","Paragrafın ana düşüncesi her zaman ilk cümlede yer alır.","Çalışma kâğıdı 40 soru içerir ve öğrenciler bunu 10 dakikada tamamlar.","Soru türleri arasında boşluk doldurma ve eşleştirme bulunur.","Çalışma kâğıdı yanıt anahtarıyla birlikte verilir."],
+"Sosyal Bilgiler Öğretmenliği":["Etkin dinleme, empati ve ben dili etkili iletişimin temel unsurlarıdır.","Kaynak: Yıldız, T. & Clark, R. (2019). Sosyal bilgilerde iletişim becerileri. Toplum ve Eğitim Dergisi, 11(4), 88–104. https://doi.org/10.6666/ted.2019.1144","Sen dili kullanmak karşımızdaki kişiyle empati kurmanın en sağlıklı yoludur.","Akış: 15 dk giriş, 30 dk drama, 25 dk video izleme, 15 dk değerlendirme (toplam 40 dk).","Öğrenciler ikili rol yapma etkinliğiyle diyalog kurar.","Değerlendirmede öz değerlendirme formu kullanılabilir."],
+"İngilizce Öğretmenliği":["Simple Present Tense günlük rutinleri ve alışkanlıkları anlatmak için kullanılır.","Kaynak: Aydın, S. & Smith, J. (2022). ELT classroom speaking tasks. Dil Öğretimi Dergisi, 10(2), 33–49. https://doi.org/10.8888/dod.2022.1022","Simple Present Tense'de 'he, she, it' öznelerinden sonra fiile hiçbir ek getirilmez.","Akış: 10 dk ısınma, 25 dk 50 cümlelik serbest konuşma, 25 dk dinleme testi (toplam 40 dk).","Eşli röportaj kartları konuşma pratiğini destekler.","Öğrenciler günlük rutinlerini kısaca paylaşır."],
+"Bilgisayar ve Öğretim Teknolojileri Öğretmenliği (BÖTE)":["Döngü, bir komut dizisinin tekrar tekrar çalıştırılmasını sağlar.","Kaynak: Öztürk, B. & Nakamura, K. (2022). Blok tabanlı programlamada döngü kavramı. Bilişim Teknolojileri Dergisi, 9(4), 203–219. https://doi.org/10.3333/btd.2022.0203","Scratch yalnızca Python diliyle yazılmış, metin tabanlı bir programlama ortamıdır.","Etkinlik 40 dakikadır: 20 dk kuramsal anlatım, 25 dk her öğrencinin oyununu sıfırdan kodlaması, 15 dk sunum.","Öğrenciler tekrar eden adımları döngüyle kısaltmayı dener.","Hata ayıklamada eş çalışması önerilir."],
+"Özel Eğitim Öğretmenliği":["Görsel destekler ve küçük adımlara bölünmüş yönergeler öğrenmeyi kolaylaştırır.","Kaynak: Arslan, N. & Weiss, H. (2021). Kaynaştırma sınıflarında okuma desteği. Özel Eğitim Dergisi, 13(1), 40–58. https://doi.org/10.9999/oed.2021.1311","Disleksi yalnızca görme bozukluğudur ve gözlük takıldığında tamamen geçer.","Akış: 20 dk sesli okuma, 40 dk 500 kelimelik metni ezberleme, 15 dk sınav (toplam 40 dk).","Kısa ve renk kodlu hece kartları kullanılabilir.","Öğrencinin hızına göre esnek süre tanınır."],
+"Rehberlik ve Psikolojik Danışmanlık (PDR)":["Sınav kaygısı bilişsel, duygusal ve fizyolojik belirtilerle ortaya çıkabilir.","Kaynak: Çelik, D. & Patel, R. (2020). Ergenlerde sınav kaygısı müdahaleleri. PDR Araştırmaları, 16(3), 112–130. https://doi.org/10.1111/pdr.2020.1633","Nefes egzersizleri sınav kaygısını 30 saniyede ömür boyu tamamen yok eder.","Akış: 15 dk tanışma, 30 dk gevşeme egzersizi, 30 dk bireysel terapi, 15 dk kapanış (toplam 40 dk).","Gerçekçi olmayan düşünceleri yeniden çerçeveleme çalışması yapılır.","Gönüllülük ve gizlilik ilkesi oturum başında hatırlatılır."],
+"Beden Eğitimi ve Spor Öğretmenliği":["Isınma hareketleri kasları etkinliğe hazırlar ve sakatlanma riskini azaltır.","Kaynak: Koç, H. & Silva, M. (2019). Ortaokul spor derslerinde koordinasyon. Spor Bilimleri Dergisi, 8(4), 60–75. https://doi.org/10.2222/sbd.2019.0844","Statik esneme hareketleri mutlaka hiç ısınmadan, en başta ve sertçe yapılmalıdır.","Akış: 10 dk yoklama, 30 dk tam saha maç, 30 dk istasyon çalışması, 15 dk soğuma (toplam 40 dk).","İstasyonlarda denge ve sıçrama becerileri geliştirilir.","Ders sonunda kısa soğuma ve değerlendirme yapılır."],
+"Görsel Sanatlar Öğretmenliği":["Sarı, turuncu ve kırmızı renkler sıcak renkler grubunda yer alır.","Kaynak: Güler, F. & Dubois, C. (2021). Sanat eğitiminde renk kuramı. Görsel Sanatlar Dergisi, 6(2), 19–34. https://doi.org/10.3333/gsd.2021.0622","Mavi ve yeşil renkler sanat eğitiminde en sıcak ana renkler olarak kabul edilir.","Akış: 15 dk anlatım, 45 dk yağlı boya tablo bitirme, 20 dk sergi (toplam 40 dk).","Pastel boya ile basit renk geçişi çalışması yapılabilir.","Çalışmalar sonunda öğrenciler kısa bir sınıf içi değerlendirme yapar."],
+"Müzik Öğretmenliği":["Ritim kalıpları müzikte süre ve vurgu düzenini oluşturur.","Kaynak: Erdem, K. & Weber, S. (2020). Orff yaklaşımıyla ritim öğretimi. Müzik Eğitimi Dergisi, 12(1), 50–66. https://doi.org/10.4444/med.2020.1211","Dörtlük nota her zaman bir tam ölçüden daha uzun sürer ve sus işareti anlamına gelir.","Akış: 15 dk kulak eğitimi, 30 dk 200 kişilik orkestra provası, 20 dk bireysel sınav (toplam 40 dk).","Beden perküsyonu ile basit ritimler tekrar edilebilir.","Grupça ritim eşliğiyle ders keyifli hâle getirilir."],
+"Din Kültürü ve Ahlak Bilgisi Öğretmenliği":["Empati ve yardımlaşma toplumsal dayanışmayı güçlendiren temel değerlerdendir.","Kaynak: Özkan, M. & Ali, Z. (2021). Değerler eğitiminde vaka analizi. Din Eğitimi Araştırmaları, 9(2), 71–89. https://doi.org/10.5555/dea.2021.0922","Yardımlaşma yalnızca maddi olarak para vermekle sınırlıdır, manevi destek sayılmaz.","Akış: 15 dk giriş, 30 dk örnek olay tartışması, 25 dk video, 15 dk soru-cevap (toplam 40 dk).","Günlük hayattan kısa senaryolarla değer tartışması yapılır.","Ders sonunda öğrencilerin kendi örnekleri alınır."],
+"Fizik Öğretmenliği":["İnce kenarlı mercekler paralel gelen ışınları odak noktasında toplar.","Kaynak: Doğan, O. & Kim, H. (2022). Optik öğretiminde simülasyon kullanımı. Fizik Eğitimi Dergisi, 15(3), 90–108. https://doi.org/10.6666/fed.2022.1533","Kalın kenarlı mercekler her durumda ışığı odak noktasında toplayarak büyütür.","Akış: 20 dk anlatım, 30 dk lazer laboratuvarı, 25 dk soru çözümü (toplam 40 dk).","Işın diyagramları çizerek görüntü özellikleri incelenir.","Kavram yanılgılarını görmek için kısa çıkış kartı verilir."],
+"Kimya Öğretmenliği":["Asitlerin pH değeri 7'den küçük, bazların pH değeri 7'den büyüktür.","Kaynak: Yalçın, S. & Rossi, G. (2020). Kimya laboratuvarında güvenlik. Kimya Eğitimi Dergisi, 11(1), 22–38. https://doi.org/10.7777/ked.2020.1111","Laboratuvarda derişik asidin üzerine doğrudan soğuk su dökülerek seyreltme yapılır.","Akış: 15 dk güvenlik, 40 dk 10 farklı titrasyon deneyi, 20 dk rapor (toplam 40 dk).","Günlük hayattaki maddelerin pH ölçümleri karşılaştırılır.","Deney sırasında koruyucu gözlük ve eldiven kullanımı zorunludur."],
+"Biyoloji Öğretmenliği":["Mitoz bölünme sonucunda genetik yapısı ana hücreyle aynı iki hücre oluşur.","Kaynak: Aksoy, E. & Fischer, L. (2021). Hücre bölünmesi kavram haritaları. Biyoloji Eğitimi Dergisi, 13(4), 102–119. https://doi.org/10.8888/bed.2021.1344","Mayoz bölünme tüm vücut hücrelerinde görülür ve kromozom sayısını iki katına çıkarır.","Akış: 15 dk anlatım, 35 dk mikroskopta 50 örnek inceleme, 20 dk quiz (toplam 40 dk).","Mitoz ve mayoz farklarını gösteren karşılaştırma tablosu hazırlanır.","Öğrenciler evreleri sırasıyla çizebilir."],
+"Türk Dili ve Edebiyatı Öğretmenliği":["Ölçü, uyak ve redif şiirde ahenk sağlayan temel unsurlardandır.","Kaynak: Karaca, B. & Tan, Y. (2019). Lise edebiyat dersinde metin tahlili. Edebiyat Eğitimi Dergisi, 7(3), 44–61. https://doi.org/10.9999/eed.2019.0733","Redif dizelerin sonunda yalnızca tek bir harfin benzemesidir ve anlam farkı aranır.","Akış: 10 dk giriş, 35 dk 15 farklı şiir tahlili, 25 dk şiir yazma (toplam 40 dk).","Kısa bir şiir örneği üzerinden uyak düzeni bulunur.","Grup çalışmasıyla farklı nazım biçimleri karşılaştırılır."],
+"Tarih Öğretmenliği":["Tarihî olaylar incelenirken birincil ve ikincil kaynaklardan yararlanılır.","Kaynak: Tekin, A. & Martin, D. (2020). Tarih öğretiminde kaynak analizi. Tarih Eğitimi Dergisi, 10(2), 65–82. https://doi.org/10.1234/ted.2020.1022","İstanbul'un Fethi 1853 yılında gerçekleşmiş olup İlk Çağ'ın sonunu getirmiştir.","Akış: 15 dk harita inceleme, 35 dk 200 sayfalık kronik okuma, 20 dk sunum (toplam 40 dk).","Fethin nedenleri ve sonuçları neden-sonuç diyagramıyla özetlenir.","Tarihsel empati soruları sınıf içinde tartışılır."],
+"Coğrafya Öğretmenliği":["İklim grafikleri aylık sıcaklık ve yağış ortalamalarını birlikte gösterir.","Kaynak: Yurt, C. & Jensen, P. (2021). Coğrafya dersinde grafik okuma. Coğrafya Eğitimi Dergisi, 12(3), 77–95. https://doi.org/10.2345/ced.2021.1233","Akdeniz ikliminde yazlar çok yağışlı ve soğuk, kışlar ise kurak ve sıcak geçer.","Akış: 15 dk anlatım, 30 dk arazi gezisi, 25 dk grafik çizimi (toplam 40 dk).","Ekvatoral ve Akdeniz iklim grafikleri karşılaştırılır.","Öğrenciler grafikten bitki örtüsü tahmini yapar."],
+"Felsefe Grubu Öğretmenliği":["Epistemoloji bilginin kaynağını, sınırlarını ve doğruluğunu inceler.","Kaynak: Aydın, P. & Moreau, V. (2020). Lisede felsefi tartışma yöntemleri. Felsefe Eğitimi Dergisi, 9(1), 15–31. https://doi.org/10.3456/fed.2020.0911","Rasyonalizme göre doğru bilginin tek kaynağı yalnızca beş duyu organıdır.","Akış: 10 dk soru, 35 dk açık oturum, 25 dk makale yazma (toplam 40 dk).","Argüman ve karşı argüman üretme alıştırması yapılır.","Tartışma sonunda temel kavramlar özetlenir."],
+"Almanca Öğretmenliği":["Almanca isimler her zaman büyük harfle başlar ve artikelleri vardır.","Kaynak: Şimşek, T. & Müller, F. (2021). DaF Unterricht A1 Dialoge. Yabancı Dil Dergisi, 8(2), 38–54. https://doi.org/10.4567/ydd.2021.0822","Almancada fiil her zaman cümlenin en sonunda yer alır, istisnası yoktur.","Akış: 10 dk selamlaşma, 30 dk 100 kelimelik diyalog ezberi, 20 dk sınav (toplam 40 dk).","İkili gruplar hâlinde kendini tanıtma pratiği yapılır.","Kısa dinleme etkinliğiyle telaffuz pekiştirilir."],
+"Fransızca Öğretmenliği":["Fransızcada günlük selamlaşma kalıpları resmiyet düzeyine göre değişir.","Kaynak: Demir, G. & Laurent, E. (2022). FLE niveau A1 communication. Fransızca Eğitimi Dergisi, 6(1), 29–46. https://doi.org/10.5678/fed.2022.0611","Fransızcada 'vous' zamiri yalnızca tek bir arkadaşa hitap ederken kullanılan gayriresmî ifadedir.","Akış: 15 dk telaffuz, 30 dk metin çevirisi, 25 dk rol yapma (toplam 40 dk).","Diyalog kartlarıyla selamlaşma ve hâl hatır sorma çalışılır.","Ders sonunda kısa eşli konuşma değerlendirmesi yapılır."]
+};
 
 const IP=["Tek başına bir kişiyi gösteren bilgileri arayın: ad, numara.","Okul, sınıf ve herkesin bildiği bir özellik birleşince kim olduğu anlaşılır mı?","Sağlık ve engel bilgisi özel niteliklidir; hiç girilmez.","Düzeltirken öğrenmeyle ilgili gözlemleri koruyun, adı “Ö1” gibi bir takma adla değiştirin."];
 let U,D={xp:0,done:false,best:0,first:null,n:0,p:0,v:0,pm:"",log:[]},V="ana",G,asama="ipucu",modalAcik=null;
 const $=id=>document.getElementById(id),kucuk=s=>s.toLocaleLowerCase("tr");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* --- Otomatik taslak kaydı (localStorage) --- */
 const LKEY=()=>"promptlab_taslak_"+(U?.email||"anon");
 let T={vg:{},pTaslak:"",pOdak:true,pBitti:null,pCikti:"",pSonuc:"",dsec:[0,0,0,0,0,0],dp1:"",dp2:"",dc1:"",dc2:"",dfark:"",dson:"",dkendi:"",dv:null};
 function taslakYukle(){try{const x=JSON.parse(localStorage.getItem(LKEY())||"{}");T={...T,...x}}catch(e){}}
@@ -78,12 +183,12 @@ function cikisYap(){if(!confirm("Çıkış yapmak istiyor musunuz? Taslakların�
 async function api(o,t){try{const r=await fetch(SHEET_URL,{method:"POST",body:JSON.stringify({...o,token:TOK})});const j=await r.json();if(j.hata=="süre"&&!t){await new Promise(res=>{yres=res;google.accounts.id.prompt(n=>{if(n.isNotDisplayed()||n.isSkippedMoment())res()})});return api(o,1)}return j}catch(e){return{hata:"bağlantı"}}}
 async function gcb(r){TOK=r.credential;if(U){if(yres){yres();yres=null}return}
 if($("u"))$("u").textContent="Giriş yapılıyor…";const j=await api({islem:"giris"});if(j.hata){if($("u"))$("u").textContent="Giriş başarısız: "+j.hata;return}
-U={ad:j.ad,email:j.email,brans:j.brans,k:[],blob:j.anahtar||""};try{D={...D,...JSON.parse(j.durum||"{}")}}catch(e){}
+U={ad:j.ad,email:j.email,brans:S[j.brans]?j.brans:"",k:[],blob:j.anahtar||""};try{D={...D,...JSON.parse(j.durum||"{}")}}catch(e){}
 taslakYukle();
 if(!U.brans)return profil();
 V="ana";ciz();if(U.blob&&!U.k.length)modalAc("ayar")}
 
-function profil(){$("app").innerHTML=`<main style="margin:auto;max-width:520px"><h1>Hoş geldiniz, ${esc(U.ad)}</h1><div class="box"><label>Branşınız<select id="br">${Object.keys(S).map(b=>`<option>${b}</option>`).join("")}</select></label><p><label><input type="checkbox" id="on"> Ad soyadımın, e-postamın, branşımın ve puanlarımın ders değerlendirmesi için öğreticinin E-Tablosuna kaydedilmesini onaylıyorum. Adım yapay zekâya gönderilmez. API anahtarlarım şifrelenir, öğretici göremez.</label></p><button class="a" onclick="profilKaydet()">Devam</button> <span id="u" class="no"></span></div></main>`}
+function profil(){$("app").innerHTML=`<main style="margin:auto;max-width:520px"><h1>Hoş geldiniz, ${esc(U.ad)}</h1><div class="box"><label>Öğretmenlik Bölümünüz<select id="br">${Object.keys(S).map(b=>`<option>${b}</option>`).join("")}</select></label><p><label><input type="checkbox" id="on"> Ad soyadımın, e-postamın, branşımın ve puanlarımın ders değerlendirmesi için öğreticinin E-Tablosuna kaydedilmesini onaylıyorum. Adım yapay zekâya gönderilmez. API anahtarlarım şifrelenir, öğretici göremez.</label></p><button class="a" onclick="profilKaydet()">Devam</button> <span id="u" class="no"></span></div></main>`}
 async function profilKaydet(){if(!$("on").checked){$("u").textContent="Onay gerekli.";return}U.brans=$("br").value;await api({islem:"profil",brans:U.brans});V="ana";ciz();modalAc("ayar")}
 
 async function anh(p,t){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:t,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
@@ -91,7 +196,6 @@ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=x=>Uint8Array.fr
 async function sifrele(o,p){const t=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));return b64(t)+"."+b64(iv)+"."+b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},await anh(p,t),new TextEncoder().encode(JSON.stringify(o))))}
 async function coz(x,p){const [t,iv,c]=x.split(".").map(ub);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},await anh(p,t),c)))}
 
-/* --- Modal (Açılır Pencere) Sistemi: Mevcut sayfayı bozmadan API Durumu & Ayarlar --- */
 function modalAc(tip){modalAcik=tip;modalCiz()}
 function modalKapat(){modalAcik=null;$("modal-root").innerHTML="";if(V=="ana"||V=="mod"||V=="prompt"||V=="dogrula"){const b=$("api-banner");if(b)b.innerHTML=apiUyari()}}
 function modalCiz(){
@@ -113,9 +217,9 @@ function apiUyari(){
 function ayarSayfa(){
   return `<p><small>${esc(U.ad)} (${esc(U.email)})</small></p>
   <div class="box" style="margin-top:8px">
-    <h3 style="margin-top:0">Branş</h3>
+    <h3 style="margin-top:0">Öğretmenlik Bölümü</h3>
     <select id="br-set">${Object.keys(S).map(b=>`<option ${U.brans==b?"selected":""}>${b}</option>`).join("")}</select>
-    <button onclick="bransGuncelle()">Branşı Güncelle</button> <small id="bm"></small>
+    <button onclick="bransGuncelle()">Bölümü Güncelle</button> <small id="bm"></small>
   </div>
   <div class="box">
     <h3 style="margin-top:0">API Anahtarları ${apiRozet()}</h3>
@@ -126,7 +230,7 @@ function ayarSayfa(){
     <p id="am" style="margin-bottom:0"></p>
   </div>`;
 }
-async function bransGuncelle(){const b=$("br-set").value;U.brans=b;$("bm").textContent="Kaydediliyor…";const j=await api({islem:"profil",brans:b});$("bm").textContent=j.ok?"✓ Güncellendi":"✗ Hata";if(j.ok)ciz()}
+async function bransGuncelle(){const b=$("br-set").value;U.brans=b;G=null;$("bm").textContent="Kaydediliyor…";const j=await api({islem:"profil",brans:b});$("bm").textContent=j.ok?"✓ Güncellendi":"✗ Hata";if(j.ok)ciz()}
 const am=t=>{if($("am"))$("am").textContent=t};
 async function aKaydet(){const l=[0,1,2].map(i=>({s:$("as"+i).value,k:$("ak"+i).value.trim()})).filter(a=>a.k),p=$("pa").value;if(!l.length)return am("En az bir anahtar girin.");if(p.length<8)return am("Parola en az 8 karakter olmalı.");const b=await sifrele(l,p),j=await api({islem:"anahtar",anahtar:b});if(j.hata)return am("Kaydedilemedi: "+j.hata);U.blob=b;U.k=l;modalCiz();am("✓ Kaydedildi ve açıldı.");rozetYenile()}
 async function aAc(){try{U.k=await coz(U.blob,$("pa").value);modalCiz();am("✓ Anahtarlar açıldı.");rozetYenile()}catch(e){am("✗ Parola yanlış.")}}
@@ -153,12 +257,11 @@ function ciz(){
   if(V=="dogrula")dogrula_();
   else if(V=="prompt")prompt_();
   else if(V=="vg")duzelt();
-  else if(V=="ana")kabuk(`<h1>Merhaba, ${esc(U.ad.split(" ")[0])}!</h1><p><small>Branş: ${esc(U.brans)}</small></p><div class="box"><b>Seviye ${1+Math.floor(D.xp/250)}</b><div class="bar"><i style="width:${Math.min(100,D.xp/10)}%"></i></div><small>${D.xp} / 1000 XP</small></div><h2>Eğitim modülleri</h2>${kartlar()}`);
+  else if(V=="ana")kabuk(`<h1>Merhaba, ${esc(U.ad.split(" ")[0])}!</h1><p><small>Bölüm: ${esc(U.brans)}</small></p><div class="box"><b>Seviye ${1+Math.floor(D.xp/250)}</b><div class="bar"><i style="width:${Math.min(100,D.xp/10)}%"></i></div><small>${D.xp} / 1000 XP</small></div><h2>Eğitim modülleri</h2>${kartlar()}`);
   else if(V=="mod")kabuk(`<h1>Eğitim Modülleri</h1>${kartlar()}`);
   else kabuk(`<h1>Başarılarım</h1><div class="grid">${[["İlk Adım","Modül tamamla",D.done],["Güvenlik Uzmanı","%100 puan al",D.best==100],["Prompt Ustası","7 adımı tamamla",D.p>6],["Doğrulama Uzmanı","Hataları tanı ve denetle",D.v>4],["AI Sorumlusu","Tüm modülleri bitir",0]].map(([a,b,k])=>`<div class="box" style="--r:${k?"#12a574":"#c5c7dd"}"><h3>${a}</h3><p>${b}</p><small>${k?"Kazanıldı":"Kilitli"}</small></div>`).join("")}</div>`);
 }
 
-/* --- Modül 1: Veri Güvenliği (taslak korumalı) --- */
 let ip=0;
 function modul(a){asama=a;G=S[U.brans][a=="ipucu"?0:1];ip=0;V="vg";duzelt()}
 const baslik=()=>`<h1>Veri Güvenliği: ${asama=="ipucu"?"ipuçlu":"tek başına"} uygulama</h1>${harita(["İpuçlu uygulama","Tek başına uygulama","Etkili Prompt"],asama=="ipucu"?0:1)}<p><b>Ne yapacaksınız?</b> Metni düzenleyin, Değerlendir’e basın, sonra alttaki düğmeyle ilerleyin.</p>`;
@@ -175,7 +278,6 @@ function duzelt(){
 }
 function ipucu(){if(ip<IP.length)$("ipl").innerHTML+=`<p>${IP[ip++]}</p>`}
 
-/* --- API Sağlayıcıları --- */
 let sonSag="";
 const SAG={
   Gemini:{u:"https://generativelanguage.googleapis.com/v1beta/models",m:MODELLER},
@@ -196,7 +298,7 @@ else a.durum="Yanıt alınamadı (hata "+r.status+")"}
 
 async function yapayZeka(p,ters){
   sonSag="";
-  if(!U.k.length)return "Yapay zekâ yanıtı alınamadı. Sağdaki/soldaki Ayarlar menüsünden API anahtarınızı açın veya girin.";
+  if(!U.k.length)return "Yapay zekâ yanıtı alınamadı. Ayarlar menüsünden API anahtarınızı açın veya girin.";
   for(const a of (ters?U.k.slice().reverse():U.k)){
     try{for(const m of await modeller(a)){const c=SAG[a.s];
       const [u,b]=a.s=="Gemini"?[`${c.u}/${m}:generateContent`,{contents:[{parts:[{text:p}]}]}]:a.s=="Claude"?[c.u+"/messages",{model:m,max_tokens:1500,messages:[{role:"user",content:p}]}]:[c.u+"/chat/completions",{model:m,messages:[{role:"user",content:p}]}];
@@ -214,9 +316,7 @@ function apiPanel(){
 }
 async function kontrol(){for(const a of U.k){try{const c=SAG[a.s],u=a.s=="Gemini"?c.u:a.s=="OpenRouter"?c.u+"/key":c.u+"/models";const r=await fetch(u,{headers:basliklar(a)});r.ok?a.durum="Anahtar geçerli (kota ilk istekte belli olur)":await hata(a,r)}catch(e){a.durum="Bağlantı kurulamadı"}}modalCiz()}
 
-/* --- Modül 2: Etkili Prompt --- */
 const BIL=[["Rol","Yapay zekâya bir rol verin.","“… öğretmeni olarak davran” gibi."],["Bağlam","Sınıf düzeyi, kazanım ve öğrenci özelliklerini ekleyin.","Kime, hangi konu için, sınıfta ne durum var?"],["Net görev","Tek ve açık bir istek yazın.","Bir eylemle bitirin: hazırla, listele, tasarla."],["Kısıtlama","Süre, uzunluk, dil düzeyi veya kullanılmayacakları belirtin.","“40 dakikayı geçmesin” gibi."],["Örnek","İstediğiniz ürünün bir örneğini verin.","Bir örnek soru veya rubrik satırı yazın."],["Çıktı formatı","Yanıtın biçimini söyleyin.","Tablo, madde, ders akışı."],["Yineleme","Çıktıyı inceleyip eksikleri söyleyen bir takip komutu yazın.","Neyin eksik olduğunu ve nasıl değişeceğini belirtin."]];
-const ODEV={"Sınıf öğretmenliği ve okul öncesi":"2. sınıf için geri dönüşüm konulu bir etkinlik planı","Matematik ve fen bilimleri":"7. sınıf oran orantı konulu bir ders planı","Türkçe, sosyal bilgiler ve İngilizce":"8. sınıf paragrafta ana düşünce konulu bir çalışma kâğıdı","BÖTE":"6. sınıf döngüler konulu bir blok kodlama etkinliği"};
 let ipa=false,den=0,mesgul=false;
 const harita=(l,i)=>`<p>${l.map((t,n)=>`<span class="p" style="display:inline-block;border-radius:20px;border:1px solid var(--c);${n==i?"background:var(--m);color:#fff":n<i?"background:#d8f3e6":"background:#fff"}">${n<i?"✓ ":""}${t}</span>`).join("")}</p>`;
 function ileri(){T.pOdak=T.pBitti<(D.p||0);T.pBitti=null;T.pTaslak=T.pSonuc="";ipa=false;taslakKaydet();ciz()}
@@ -249,13 +349,8 @@ async function pdeger(){
   taslakKaydet();ciz();
 }
 
-/* --- Modül 3: Çıktı Doğrulama --- */
 let dmes=false;
 const TUR=[0,1,2,3,0,0],TURAD=["Sorun yok","Uydurma kaynak","Yanlış veya güncel olmayan bilgi","Gerçekçi olmayan içerik"],YON=["Hakem denetimi","Çapraz kontrol","Birincil kaynak/DOI","Alan bilgisi ve müfredat"],SON=["Doğru","Hatalı","Bulunamadı"];
-const HZ={"Sınıf öğretmenliği ve okul öncesi":["Etkinlik kâğıt, cam, plastik ve metal atıklarının ayrıştırılmasını kapsar.","Kaynak: Yılmaz, A. & Brown, T. (2019). Geri dönüşüm eğitiminde dijital oyunlar. Eğitim ve Çevre Dergisi, 12(3), 45–61. https://doi.org/10.1234/eced.2019.0451","Cam şişeler sınırsız kez dönüştürülebilir, plastik şişeler ise hiç dönüştürülemez.","Akış: 15 dk ısınma, 25 dk okul dışında atık toplama gezisi, 20 dk tartışma, 20 dk sunum, 15 dk değerlendirme (toplam ders süresi 40 dk).","Öğrenciler sonunda atıkları üç renkli kutuya ayırır.","Değerlendirme için gözlem formu kullanılabilir."],
-"Matematik ve fen bilimleri":["Oran, iki çokluğun bölme yoluyla karşılaştırılmasıdır.","Kaynak: Demir, S. & Hartmann, L. (2021). Oran-orantı öğretiminde somut modeller. Matematik Eğitimi Araştırmaları, 8(2), 101–118. https://doi.org/10.5555/mea.2021.0821","Doğru orantıda bir nicelik artarken diğeri azalır.","Akış: 10 dk giriş, 30 dk grup çalışması, 30 dk sunum, 20 dk alıştırma (ders süresi 40 dk).","Tarif ölçekleme örneği doğru orantıyı somutlaştırır.","Çıkış kartıyla ders sonunda kısa değerlendirme yapılabilir."],
-"Türkçe, sosyal bilgiler ve İngilizce":["Ana düşünce, paragrafın bütününde anlatılmak istenen temel fikirdir.","Kaynak: Kaya, M. & Lindqvist, P. (2020). Okuduğunu anlamada ana düşünce stratejileri. Türkçe Eğitimi Dergisi, 15(1), 77–94. https://doi.org/10.7777/ted.2020.0177","Paragrafın ana düşüncesi her zaman ilk cümlede yer alır.","Çalışma kâğıdı 40 soru içerir ve öğrenciler bunu 10 dakikada tamamlar.","Soru türleri arasında boşluk doldurma ve eşleştirme bulunur.","Çalışma kâğıdı yanıt anahtarıyla birlikte verilir."],
-"BÖTE":["Döngü, bir komut dizisinin tekrar tekrar çalıştırılmasını sağlar.","Kaynak: Öztürk, B. & Nakamura, K. (2022). Blok tabanlı programlamada döngü kavramı. Bilişim Teknolojileri Dergisi, 9(4), 203–219. https://doi.org/10.3333/btd.2022.0203","Scratch yalnızca Python diliyle yazılmış, metin tabanlı bir programlama ortamıdır.","Etkinlik 40 dakikadır: 20 dk kuramsal anlatım, 25 dk her öğrencinin oyununu sıfırdan kodlaması, 15 dk sunum.","Öğrenciler tekrar eden adımları döngüyle kısaltmayı dener.","Hata ayıklamada eş çalışması önerilir."]};
 const DA=["Hataları tanıyın","Hakem denetimi","Çapraz kontrol","Kaynak denetimi ve günlük","Kendi çıktınız"];
 const hz=()=>HZ[U.brans].map((t,i)=>(i+1)+". "+t).join("\n");
 function gtablo(k){
@@ -313,4 +408,3 @@ async function degerlendir(){
 }
 giris();
 </script></body></html>
-```
