@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PromptLab · Hafta 6: Örnek Vererek Yönlendirme</title>
+  <title>PromptLab · Öğretmen Adayları İçin Yapay Zekâ Eğitimi</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -28,11 +28,7 @@
       --shadow: 0 4px 16px rgba(24, 42, 72, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -45,13 +41,13 @@
 
     /* Sol Menü */
     .sidebar {
-      width: 240px;
+      width: 245px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 24px 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -80,142 +76,76 @@
       margin: 0 8px;
     }
 
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .nav { display: flex; flex-direction: column; gap: 4px; }
 
-    .nav a {
-      text-decoration: none;
+    .nav button {
+      text-align: left;
+      background: transparent;
+      border: none;
       color: var(--text-muted);
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 500;
+      cursor: pointer;
       transition: background 0.15s, color 0.15s;
+      font-family: inherit;
     }
 
-    .nav a:hover {
+    .nav button:hover { background: var(--surface-soft); color: var(--text); }
+    .nav button.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+
+    .nav-divider { height: 1px; background: var(--border); margin: 6px 4px; }
+
+    .user-chip {
+      margin-top: auto;
+      padding: 10px 12px;
       background: var(--surface-soft);
-      color: var(--text);
-    }
-
-    .nav a.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .nav-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 8px 4px;
-    }
-
-    /* Ana İçerik */
-    .main {
-      flex: 1;
-      padding: 28px 36px 64px;
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--primary);
-      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .page-header h1 {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-bottom: 20px;
-    }
-
-    .meta-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 500;
-    }
-
-    /* Güven Veren İlerleme Çubuğu */
-    .progress-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: #e6edf5;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), #3d7a64);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .progress-note {
-      margin-top: 8px;
+      border-radius: 10px;
       font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    /* Seviye 1 Çözülmüş Örnek */
-    .card {
+    /* Ana Alan */
+    .main {
+      flex: 1;
+      padding: 28px 36px 64px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    p.lead { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+
+    .box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 24px;
+      padding: 20px 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .card-example {
+    .box-example {
       border-left: 4px solid var(--primary);
       background: linear-gradient(180deg, #fafcff 0%, #ffffff 100%);
     }
+
+    .box-done {
+      border-color: var(--success-border);
+      background: #fcfffd;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
 
     .step-badge {
       display: inline-block;
@@ -230,11 +160,8 @@
       margin-bottom: 10px;
     }
 
-    .card h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
+    .progress-track { height: 8px; background: #e6edf5; border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #3d7a64); border-radius: 999px; transition: width 0.35s ease; }
 
     .prompt-quote {
       background: var(--surface-soft);
@@ -243,7 +170,6 @@
       padding: 12px 14px;
       font-size: 0.92rem;
       margin: 10px 0;
-      color: #162235;
     }
 
     .why-box {
@@ -256,82 +182,8 @@
       margin-top: 10px;
     }
 
-    .section-title {
-      margin: 28px 0 14px;
-    }
-
-    .section-title h2 {
-      font-size: 1.15rem;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .section-title p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* Uygulama Kartları */
-    .task-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      transition: border-color 0.25s;
-    }
-
-    .task-card.is-done {
-      border-color: var(--success-border);
-      background: #fcfffd;
-    }
-
-    .task-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .task-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .status-chip {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .status-chip.done {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: var(--success-border);
-    }
-
-    .task-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .checklist {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .checklist span {
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chips span {
       font-size: 0.78rem;
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -340,104 +192,60 @@
       border-radius: 999px;
     }
 
-    textarea {
+    textarea, input[type="text"], select {
       width: 100%;
-      min-height: 112px;
       border: 1px solid #cbd6e4;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-family: inherit;
       font-size: 0.93rem;
       color: var(--text);
       background: #fff;
-      resize: vertical;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    textarea:focus {
+    textarea { min-height: 110px; resize: vertical; }
+    textarea:focus, input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(43, 76, 126, 0.12);
     }
 
-    .actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
 
     .btn {
-      border: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary);
       border-radius: 9px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, transform 0.05s;
     }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
+    .btn:hover { background: var(--primary-soft); }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
+      border-color: var(--primary);
     }
+    .btn-primary:hover { background: var(--primary-hover); }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--primary-soft);
-    }
-
-    .btn-success-outline {
+    .btn-success {
       background: var(--success-bg);
       color: var(--success);
-      border: 1px solid var(--success-border);
+      border-color: var(--success-border);
     }
 
-    .attempt-info {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-left: auto;
-    }
-
-    /* Dönüt & İpucu & Örnek Çözüm Kutuları */
     .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-top: 12px;
+      padding: 11px 14px;
       border-radius: 10px;
       font-size: 0.89rem;
-      display: none;
     }
-
-    .feedback.show {
-      display: block;
-    }
-
-    .feedback.warn {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn);
-    }
-
-    .feedback.success {
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success);
-    }
+    .feedback.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); }
+    .feedback.success { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); }
 
     .hint-box {
       margin-top: 10px;
@@ -447,11 +255,6 @@
       border-radius: 10px;
       font-size: 0.86rem;
       color: #16447a;
-      display: none;
-    }
-
-    .hint-box.show {
-      display: block;
     }
 
     .solution-box {
@@ -460,265 +263,386 @@
       background: #f5f9ff;
       border: 1px dashed #9ab6d8;
       border-radius: 10px;
-      display: none;
     }
 
-    .solution-box.show {
-      display: block;
-    }
-
-    .solution-box h4 {
-      font-size: 0.86rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .solution-text {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-    }
-
-    .solution-why {
-      font-size: 0.84rem;
+    .status-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
       color: var(--text-muted);
-      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
+    .status-chip.done { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
 
     @media (max-width: 820px) {
-      .sidebar {
-        display: none;
-      }
-      .main {
-        padding: 20px 16px 48px;
-      }
-      .attempt-info {
-        margin-left: 0;
-        width: 100%;
-      }
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 20px 16px 48px; }
     }
   </style>
 </head>
 <body>
-  <!-- Sol Menü -->
   <aside class="sidebar">
     <div class="brand">PromptLab</div>
-    <div class="api-badge">● Sistem Hazır</div>
-    <nav class="nav">
-      <a href="#">Ana Sayfa</a>
-      <a href="#" class="active">Eğitim Modülleri</a>
-      <a href="#">Başarılarım</a>
+    <div class="api-badge" id="apiBadge">● Sistem Hazır</div>
+    <nav class="nav" id="sidebarNav">
+      <button data-page="ana" class="active" onclick="git('ana')">Ana Sayfa</button>
+      <button data-page="mod" onclick="git('mod')">Eğitim Modülleri</button>
+      <button data-page="bas" onclick="git('bas')">Başarılarım</button>
       <div class="nav-divider"></div>
-      <a href="#">Kullanım Kılavuzu</a>
-      <a href="#">API Durumu</a>
-      <a href="#">Ayarlar</a>
+      <button data-page="kil" onclick="git('kil')">Kullanım Kılavuzu</button>
+      <button data-page="api" onclick="git('api')">API Durumu</button>
+      <button data-page="aya" onclick="git('aya')">Ayarlar</button>
     </nav>
+    <div class="user-chip" id="userChip">Misafir Öğrenci</div>
   </aside>
 
-  <!-- Ana Alan -->
-  <main class="main">
-    <a href="#" class="back-link">← Programa dön</a>
-
-    <header class="page-header">
-      <h1>Hafta 6 · A. oturum: Örnek vererek yönlendirme</h1>
-      <div class="meta-row">
-        <span class="meta-pill">BÖTE Bölümü</span>
-        <span class="meta-pill">Tahmini süre: 40 dk</span>
-        <span class="meta-pill">Kademeli destek açık (2 deneme sonrası örnek çözüm)</span>
-      </div>
-    </header>
-
-    <!-- İlerleme Durumu -->
-    <section class="progress-card">
-      <div class="progress-top">
-        <span id="progressLabel">İlerleme: 0 / 3 uygulama tamamlandı</span>
-        <span id="progressPercent">%0</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="progress-note">
-        Hata yapmaktan çekinme: İlk 2 denemede ipucu alırsın, takılırsan örnek çözüm otomatik olarak açılır.
-      </div>
-    </section>
-
-    <!-- Seviye 1 -->
-    <section class="card card-example">
-      <span class="step-badge">Seviye 1 · Çözülmüş Örnek</span>
-      <h2>6. sınıf koşul yapıları (eğer-ise) için değerlendirme sorusu istenecek</h2>
-      <div class="prompt-quote">
-        <strong>Örnek Prompt:</strong> 6. sınıf koşul yapıları (eğer-ise) için 3 soru yaz. Örnek: "Eğer yağmur yağıyorsa şemsiye al, yoksa şapka tak. Buna göre hava güneşliyse ne yaparsın?"
-      </div>
-      <div class="why-box">
-        <strong>Neden iyi?</strong> Verilen tek somut örnek, yapay zekâya günlük hayat bağlamını ve 6. sınıf zorluk düzeyini doğrudan gösteriyor.
-      </div>
-    </section>
-
-    <!-- Seviye 2 -->
-    <div class="section-title">
-      <h2>Seviye 2 · Sen Dene (3 Kısa Uygulama)</h2>
-      <p>Her görevde kendi promptuna <strong>“Örnek:”</strong> yazarak kısa bir şablon eklemen yeterli.</p>
-    </div>
-
-    <div id="tasksContainer"></div>
-  </main>
+  <main class="main" id="app"></main>
 
   <script>
-    const tasks = [
-      {
-        id: "w6_u1",
-        title: "Uygulama 1 · Scratch Hata Bulma Sorusu",
-        desc: "Scratch'te 1 örnek hatalı blok/mantık sorusu vererek aynı formatta 2 soru daha isteyin.",
-        chips: ["Konu: Scratch", "İstenen: 2 soru", "Koşul: 1 somut örnek"],
-        placeholder: 'Örn: Scratch için 2 hata bulma sorusu yaz. Örnek: "..."',
-        hint1: "İpucu 1: Promptunun içine 'Örnek:' yazıp tek cümlelik bir soru + cevap kalıbı ekle.",
-        hint2: 'İpucu 2: Örneğin şöyle olabilir -> Örnek: "Karakter duvara çarpınca dönmüyor. Hangi blok eksik? Cevap: Kenara geldiyse sektir."',
-        sampleSolution: 'Scratch için 2 hata bulma sorusu yaz. Örnek: "Karakter hep sağa gidiyor ama duvara çarpınca dönmüyor. Hangi blok eksik? Cevap: Kenara geldiyse sektir."',
-        whyItWorks: "Tek cümlelik soru + cevap kalıbı verildiği için yapay zekâ aynı formatta ve zorlukta üretim yapar.",
-        keywords: ["scratch", "örnek", "2"]
-      },
-      {
-        id: "w6_u2",
-        title: "Uygulama 2 · Bilişim Etiği Kısa Durum Sorusu",
-        desc: "Bilişim etiği konusunda 1 örnek kısa durum ve 3 şık vererek aynı zorlukta 2 benzer soru isteyin.",
-        chips: ["Konu: Bilişim etiği", "İstenen: 3 şıklı 2 soru", "Koşul: 1 somut örnek"],
-        placeholder: 'Örn: Bilişim etiği konusunda 3 şıklı 2 soru yaz. Örnek: "..."',
-        hint1: "İpucu 1: Promptuna kısa bir öğrenci durumu ve A) B) C) şeklinde 3 şık içeren bir örnek ekle.",
-        hint2: "İpucu 2: İstenen soru sayısını (2) ve şık sayısını (3) açıkça yaz.",
-        sampleSolution: 'Bilişim etiği konusunda 3 şıklı 2 soru yaz. Örnek: "Ali arkadaşının ödevini kopyalayıp kendi adıyla teslim etti. Bu durum neye örnektir? A) Telif ihlali B) Siber zorbalık C) Phishing"',
-        whyItWorks: "Hem durum uzunluğu hem de şık sayısı somut örnekle sınırlandırıldığı için gereksiz uzun metinler oluşmaz.",
-        keywords: ["örnek", "2", "a)"]
-      },
-      {
-        id: "w6_u3",
-        title: "Uygulama 3 · Yapıcı Dönüt Cümlesi",
-        desc: "Bir öğrenci projesi için 1 örnek yapıcı dönüt cümlesi vererek 3 farklı hata durumu için benzer tonda dönüt yazdırın.",
-        chips: ["Konu: Blok kodlama", "İstenen: 3 dönüt", "Koşul: 1 örnek cümle"],
-        placeholder: 'Örn: Blok kodlama ödevleri için 3 yapıcı dönüt yaz. Örnek: "..."',
-        hint1: "İpucu 1: Önce olumlu bir ifade, ardından gelişim önerisi içeren tek cümlelik bir örnek ekle.",
-        hint2: "İpucu 2: 'Örnek:' yazıp öğrencinin motivasyonunu düşürmeyen kısa bir dönüt cümlesi ver.",
-        sampleSolution: 'Blok kodlama ödevleri için 3 yapıcı dönüt cümlesi yaz (değişken adı, eksik koşul, yanlış sıra). Örnek: "Döngüyü doğru kurmuşsun, ancak bitiş koşulunu eklersen karakter sonsuza kadar gitmez."',
-        whyItWorks: "Olumlu-yönlendirici ton tek bir örnekle gösterildiği için yapay zekâ aynı pedagojik dili korur.",
-        keywords: ["örnek", "3"]
+    /* ========= VERİ VE DURUM ========= */
+    const STORAGE_KEY = "promptlab_state_v2";
+
+    const DEFAULT_STATE = {
+      user: { ad: "Abdülsamet", brans: "Bilgisayar ve Öğretim Teknolojileri Öğretmenliği (BÖTE)" },
+      xp: 0,
+      done: {},       // { "6A_0": true, ... }
+      attempts: {},   // { "6A_0": 2, ... }
+      drafts: {},     // { "6A_0": "...", ... }
+      feedback: {},   // { "6A_0": { type, text }, ... }
+      hints: {},      // { "6A_0": 1, ... }
+      showSol: {},    // { "6A_0": true, ... }
+      apiKey: ""
+    };
+
+    let S = loadState();
+    let currentPage = "ana";
+
+    function loadState() {
+      try {
+        return Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
-    ];
+    }
 
-    const state = {};
-    tasks.forEach((t) => {
-      state[t.id] = { attempts: 0, done: false };
-    });
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+    }
 
-    function renderTasks() {
-      const container = document.getElementById("tasksContainer");
-      container.innerHTML = tasks
-        .map(
-          (t) => `
-        <article class="task-card" id="card-${t.id}">
-          <div class="task-header">
-            <div class="task-title">${t.title}</div>
-            <span class="status-chip" id="status-${t.id}">Bekliyor</span>
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ========= HAFTA 6 · BÖTE GÖREVLERİ ========= */
+    const HAFTA6_DATA = {
+      seviye1: {
+        konu: "6. sınıf koşul yapıları (eğer-ise) için değerlendirme sorusu istenecek.",
+        ornek: '6. sınıf koşul yapıları (eğer-ise) için 3 soru yaz. Örnek: "Eğer yağmur yağıyorsa şemsiye al, yoksa şapka tak. Buna göre hava güneşliyse ne yaparsın?"',
+        neden: "Verilen tek somut örnek, yapay zekâya günlük hayat bağlamını ve 6. sınıf zorluk düzeyini doğrudan gösteriyor."
+      },
+      uygulamalar: [
+        {
+          id: "6A_0",
+          baslik: "Uygulama 1 · Scratch Hata Bulma Sorusu",
+          gorev: "Scratch'te 1 örnek hatalı blok/mantık sorusu vererek aynı formatta 2 soru daha isteyin.",
+          chips: ["Konu: Scratch", "İstenen: 2 soru", "Koşul: 1 somut örnek"],
+          placeholder: 'Örn: Scratch için 2 hata bulma sorusu yaz. Örnek: "..."',
+          ipucu1: "Promptunun içine 'Örnek:' yazıp tek cümlelik bir soru + cevap kalıbı ekle.",
+          ipucu2: 'Örneğin: Örnek: "Karakter duvara çarpınca dönmüyor. Hangi blok eksik? Cevap: Kenara geldiyse sektir."',
+          cozum: 'Scratch için 2 hata bulma sorusu yaz. Örnek: "Karakter hep sağa gidiyor ama duvara çarpınca dönmüyor. Hangi blok eksik? Cevap: Kenara geldiyse sektir."',
+          neden: "Tek cümlelik soru + cevap kalıbı verildiği için yapay zekâ aynı formatta ve zorlukta üretim yapar."
+        },
+        {
+          id: "6A_1",
+          baslik: "Uygulama 2 · Bilişim Etiği Kısa Durum Sorusu",
+          gorev: "Bilişim etiği konusunda 1 örnek kısa durum ve 3 şık vererek aynı zorlukta 2 benzer soru isteyin.",
+          chips: ["Konu: Bilişim etiği", "İstenen: 3 şıklı 2 soru", "Koşul: 1 somut örnek"],
+          placeholder: 'Örn: Bilişim etiği konusunda 3 şıklı 2 soru yaz. Örnek: "..."',
+          ipucu1: "Promptuna kısa bir öğrenci durumu ve A) B) C) şeklinde 3 şık içeren bir örnek ekle.",
+          ipucu2: "İstenen soru sayısını (2) ve şık sayısını (3) açıkça yaz.",
+          cozum: 'Bilişim etiği konusunda 3 şıklı 2 soru yaz. Örnek: "Ali arkadaşının ödevini kopyalayıp kendi adıyla teslim etti. Bu durum neye örnektir? A) Telif ihlali B) Siber zorbalık C) Phishing"',
+          neden: "Hem durum uzunluğu hem de şık sayısı somut örnekle sınırlandırıldığı için gereksiz uzun metinler oluşmaz."
+        },
+        {
+          id: "6A_2",
+          baslik: "Uygulama 3 · Yapıcı Dönüt Cümlesi",
+          gorev: "Bir öğrenci projesi için 1 örnek yapıcı dönüt cümlesi vererek 3 farklı hata durumu için benzer tonda dönüt yazdırın.",
+          chips: ["Konu: Blok kodlama", "İstenen: 3 dönüt", "Koşul: 1 örnek cümle"],
+          placeholder: 'Örn: Blok kodlama ödevleri için 3 yapıcı dönüt yaz. Örnek: "..."',
+          ipucu1: "Önce olumlu bir ifade, ardından gelişim önerisi içeren tek cümlelik bir örnek ekle.",
+          ipucu2: "'Örnek:' yazıp öğrencinin motivasyonunu düşürmeyen kısa bir dönüt cümlesi ver.",
+          cozum: 'Blok kodlama ödevleri için 3 yapıcı dönüt cümlesi yaz (değişken adı, eksik koşul, yanlış sıra). Örnek: "Döngüyü doğru kurmuşsun, ancak bitiş koşulunu eklersen karakter sonsuza kadar gitmez."',
+          neden: "Olumlu-yönlendirici ton tek bir örnekle gösterildiği için yapay zekâ aynı pedagojik dili korur."
+        }
+      ]
+    };
+
+    /* ========= YÖNLENDİRME ========= */
+    function git(page) {
+      currentPage = page;
+      document.querySelectorAll("#sidebarNav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === page || (page === "h6" && b.dataset.page === "mod"));
+      });
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function completedCount() {
+      return HAFTA6_DATA.uygulamalar.filter((u) => S.done[u.id]).length;
+    }
+
+    /* ========= SAYFA GÖRÜNÜMLERİ ========= */
+    function viewAna() {
+      const done = completedCount();
+      const total = HAFTA6_DATA.uygulamalar.length;
+      const pct = Math.round((done / total) * 100);
+      return `
+        <h1>Hoş geldin, ${esc(S.user.ad)}</h1>
+        <p class="lead">${esc(S.user.brans)} · PromptLab çalışma alanın hazır.</p>
+
+        <div class="grid">
+          <div class="box">
+            <small style="color:var(--text-muted)">Toplam Puan</small>
+            <div class="stat-num">${S.xp} XP</div>
           </div>
-          <p class="task-desc">${t.desc}</p>
-          <div class="checklist">
-            ${t.chips.map((c) => `<span>${c}</span>`).join("")}
+          <div class="box">
+            <small style="color:var(--text-muted)">Hafta 6 İlerlemesi</small>
+            <div class="stat-num">${done} / ${total}</div>
           </div>
-          <textarea id="input-${t.id}" placeholder="${t.placeholder}"></textarea>
+          <div class="box">
+            <small style="color:var(--text-muted)">Tamamlanma</small>
+            <div class="stat-num">%${pct}</div>
+          </div>
+        </div>
+
+        <div class="box box-example">
+          <span class="step-badge">Kaldığın Yerden Devam Et</span>
+          <h2>Hafta 6 · A. oturum: Örnek vererek yönlendirme</h2>
+          <p class="lead" style="margin-bottom:14px">3 kısa BÖTE uygulamasıyla somut örnek verme tekniğini pekiştir. Takılırsan 2 deneme sonrası örnek çözüm otomatik açılır.</p>
+          <button class="btn btn-primary" onclick="git('h6')">Hafta 6'ya Başla →</button>
+        </div>
+      `;
+    }
+
+    function viewModuller() {
+      const done = completedCount();
+      const total = HAFTA6_DATA.uygulamalar.length;
+      const pct = Math.round((done / total) * 100);
+      return `
+        <h1>Eğitim Modülleri</h1>
+        <p class="lead">Her hafta 40 + 40 dakikalık uygulamalı oturumlarla ilerler.</p>
+
+        <div class="box" style="border-left:4px solid var(--primary)">
+          <h2>Hafta 6 · Örnek Vererek Yönlendirme (Few-Shot)</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:8px">BÖTE için güncellenmiş, uygulanabilir 3 kısa görev.</p>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div class="actions">
-            <button class="btn btn-primary" onclick="evaluateTask('${t.id}')">Değerlendir</button>
-            <button class="btn btn-secondary" onclick="toggleHint('${t.id}', 1)">İpucu göster</button>
-            <button class="btn btn-success-outline" id="sol-btn-${t.id}" style="display:none;" onclick="showSolution('${t.id}')">Örnek Çözümü Göster</button>
-            <span class="attempt-info" id="attempt-${t.id}">Deneme: 0</span>
+            <button class="btn btn-primary" onclick="git('h6')">A. oturum: Örnek ve uygulama (${done}/${total})</button>
           </div>
-          <div class="feedback" id="feedback-${t.id}"></div>
-          <div class="hint-box" id="hint1-${t.id}">${t.hint1}</div>
-          <div class="hint-box" id="hint2-${t.id}">${t.hint2}</div>
-          <div class="solution-box" id="solution-${t.id}">
-            <h4>Örnek Çözüm</h4>
-            <div class="solution-text">${t.sampleSolution}</div>
-            <div class="solution-why"><strong>Neden doğru?</strong> ${t.whyItWorks}</div>
-            <button class="btn btn-secondary" onclick="applySolution('${t.id}')">Bu örneği kutuya yerleştir</button>
+        </div>
+      `;
+    }
+
+    function viewHafta6() {
+      const done = completedCount();
+      const total = HAFTA6_DATA.uygulamalar.length;
+      const pct = Math.round((done / total) * 100);
+      const s1 = HAFTA6_DATA.seviye1;
+
+      return `
+        <button class="btn" style="margin-bottom:16px" onclick="git('mod')">← Programa dön</button>
+        <h1>Hafta 6 · A. oturum: Örnek vererek yönlendirme</h1>
+        <p class="lead">${esc(S.user.brans)} · Tahmini süre 40 dk</p>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem">
+            <span>İlerleme: ${done} / ${total} uygulama tamamlandı</span>
+            <span>%${pct}</span>
           </div>
-        </article>
-      `
-        )
-        .join("");
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <small style="color:var(--text-muted)">Hata yapmaktan çekinme: İlk 2 denemede ipucu alırsın, takılırsan örnek çözüm otomatik olarak açılır.</small>
+        </div>
+
+        <div class="box box-example">
+          <span class="step-badge">Seviye 1 · Çözülmüş Örnek</span>
+          <h2>${esc(s1.konu)}</h2>
+          <div class="prompt-quote"><strong>Örnek Prompt:</strong> ${esc(s1.ornek)}</div>
+          <div class="why-box"><strong>Neden iyi?</strong> ${esc(s1.neden)}</div>
+        </div>
+
+        <h2 style="margin:24px 0 12px">Seviye 2 · Sen Dene (3 Kısa Uygulama)</h2>
+        ${HAFTA6_DATA.uygulamalar.map((u) => {
+          const isDone = !!S.done[u.id];
+          const deneme = S.attempts[u.id] || 0;
+          const draft = S.drafts[u.id] || "";
+          const fb = S.feedback[u.id];
+          const hintLevel = S.hints[u.id] || 0;
+          const solOpen = !!S.showSol[u.id] || deneme >= 3;
+
+          return `
+            <article class="box ${isDone ? "box-done" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px">
+                <h2 style="margin:0;font-size:1rem">${esc(u.baslik)}</h2>
+                <span class="status-chip ${isDone ? "done" : ""}">${isDone ? "Tamamlandı ✓" : "Bekliyor"}</span>
+              </div>
+              <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:10px">${esc(u.gorev)}</p>
+              <div class="chips">${u.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+              <textarea placeholder="${esc(u.placeholder)}" oninput="S.drafts['${u.id}']=this.value;saveState()">${esc(draft)}</textarea>
+              <div class="actions">
+                <button class="btn btn-primary" onclick="evaluateTask('${u.id}')">Değerlendir</button>
+                <button class="btn" onclick="openHint('${u.id}')">İpucu göster</button>
+                ${deneme >= 2 && !isDone && !solOpen ? `<button class="btn btn-success" onclick="openSolution('${u.id}')">Örnek Çözümü Göster</button>` : ""}
+                <span style="margin-left:auto;font-size:0.8rem;color:var(--text-muted)">Deneme: ${deneme}</span>
+              </div>
+              ${fb ? `<div class="feedback ${fb.type}">${esc(fb.text)}</div>` : ""}
+              ${hintLevel >= 1 ? `<div class="hint-box"><strong>İpucu 1:</strong> ${esc(u.ipucu1)}</div>` : ""}
+              ${hintLevel >= 2 ? `<div class="hint-box"><strong>İpucu 2:</strong> ${esc(u.ipucu2)}</div>` : ""}
+              ${solOpen ? `
+                <div class="solution-box">
+                  <strong style="color:var(--primary);font-size:0.88rem">Örnek Çözüm</strong>
+                  <div class="prompt-quote" style="background:#fff">${esc(u.cozum)}</div>
+                  <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px"><strong>Neden doğru?</strong> ${esc(u.neden)}</p>
+                  <button class="btn" onclick="applySolution('${u.id}')">Bu örneği kutuya yerleştir</button>
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("")}
+      `;
     }
 
-    function updateProgress() {
-      const completed = tasks.filter((t) => state[t.id].done).length;
-      const total = tasks.length;
-      const pct = Math.round((completed / total) * 100);
-      document.getElementById("progressLabel").textContent = `İlerleme: ${completed} / ${total} uygulama tamamlandı`;
-      document.getElementById("progressPercent").textContent = `%${pct}`;
-      document.getElementById("progressFill").style.width = `${pct}%`;
+    function viewBasarilar() {
+      const done = completedCount();
+      return `
+        <h1>Başarılarım</h1>
+        <p class="lead">İlerleme ve rozet özetin.</p>
+        <div class="box">
+          <h2>Toplam Puan: ${S.xp} XP</h2>
+          <p style="color:var(--text-muted)">Hafta 6 tamamlanan uygulama: ${done} / 3</p>
+        </div>
+      `;
     }
 
-    function toggleHint(taskId, level) {
-      document.getElementById(`hint${level}-${taskId}`).classList.toggle("show");
+    function viewKilavuz() {
+      return `
+        <h1>Kullanım Kılavuzu</h1>
+        <div class="box">
+          <h2>Nasıl çalışır?</h2>
+          <p>1. Seviye 1'deki çözülmüş örneği incele.</p>
+          <p>2. Seviye 2'deki 3 kısa uygulamada promptuna <strong>“Örnek:”</strong> yazarak somut bir şablon ekle.</p>
+          <p>3. İlk 2 başarısız denemede ipucu açılır; 2. denemeden sonra <strong>Örnek Çözümü Göster</strong> butonu aktif olur.</p>
+        </div>
+      `;
     }
 
-    function showSolution(taskId) {
-      document.getElementById(`solution-${taskId}`).classList.add("show");
+    function viewApi() {
+      return `
+        <h1>API Durumu</h1>
+        <div class="box">
+          <p><strong>Durum:</strong> Yerel kural tabanlı değerlendirme aktif (API anahtarı girmeden de tüm sayfalar çalışır).</p>
+          <p style="color:var(--text-muted);margin-top:8px">İstersen Ayarlar sayfasından kendi Gemini API anahtarını ekleyebilirsin.</p>
+        </div>
+      `;
     }
 
-    function applySolution(taskId) {
-      const task = tasks.find((t) => t.id === taskId);
-      document.getElementById(`input-${taskId}`).value = task.sampleSolution;
-      evaluateTask(taskId);
+    function viewAyarlar() {
+      return `
+        <h1>Ayarlar</h1>
+        <div class="box">
+          <label style="display:block;font-weight:600;margin-bottom:6px">Ad Soyad</label>
+          <input type="text" value="${esc(S.user.ad)}" oninput="S.user.ad=this.value;saveState();updateHeader()" style="margin-bottom:14px" />
+          <label style="display:block;font-weight:600;margin-bottom:6px">Bölüm / Branş</label>
+          <input type="text" value="${esc(S.user.brans)}" oninput="S.user.brans=this.value;saveState()" style="margin-bottom:14px" />
+          <button class="btn" onclick="resetProgress()">İlerlemeyi Sıfırla</button>
+        </div>
+      `;
     }
 
-    // Not: Kendi API çağrını bağlamak istediğinde bu kontrolün yerine API sonucunu koyabilirsin.
-    function evaluateTask(taskId) {
-      const task = tasks.find((t) => t.id === taskId);
-      const val = document.getElementById(`input-${taskId}`).value.trim().toLowerCase();
-      const feedback = document.getElementById(`feedback-${taskId}`);
-      const card = document.getElementById(`card-${taskId}`);
-      const status = document.getElementById(`status-${taskId}`);
-      const solBtn = document.getElementById(`sol-btn-${taskId}`);
+    /* ========= ETKİLEŞİMLER ========= */
+    function evaluateTask(id) {
+      const val = (S.drafts[id] || "").trim().toLowerCase();
+      if (val.length < 15) {
+        S.feedback[id] = { type: "warn", text: "Önce en az bir cümlelik bir prompt yazmalısın." };
+        return render();
+      }
 
       const hasExample = val.includes("örnek") || val.includes("ornek");
-      const hasEnoughLength = val.length >= 35;
-      const isSuccess = hasExample && hasEnoughLength;
+      const hasLength = val.length >= 35;
 
-      if (isSuccess) {
-        state[taskId].done = true;
-        card.classList.add("is-done");
-        status.textContent = "Tamamlandı ✓";
-        status.classList.add("done");
-        feedback.className = "feedback show success";
-        feedback.textContent = "Harika! Somut örnek içeren ve net yönlendiren bir prompt yazdın.";
-        updateProgress();
-        return;
-      }
-
-      // Başarısız deneme akışı
-      state[taskId].attempts += 1;
-      const count = state[taskId].attempts;
-      document.getElementById(`attempt-${taskId}`).textContent = `Deneme: ${count}`;
-
-      feedback.className = "feedback show warn";
-      if (!hasExample) {
-        feedback.textContent = 'Güzel bir başlangıç! Promptuna "Örnek:" yazıp somut bir şablon eklersen yapay zekâ seni çok daha net anlar.';
+      if (hasExample && hasLength) {
+        if (!S.done[id]) S.xp += 50;
+        S.done[id] = true;
+        S.feedback[id] = { type: "success", text: "Harika! Somut örnek içeren ve net yönlendiren bir prompt yazdın." };
       } else {
-        feedback.textContent = "Örnek kelimesini eklemişsin ancak şablonun biraz kısa kaldı. Bir cümle daha detay ekleyebilirsin.";
+        S.attempts[id] = (S.attempts[id] || 0) + 1;
+        const n = S.attempts[id];
+        S.feedback[id] = {
+          type: "warn",
+          text: !hasExample
+            ? 'Güzel bir başlangıç! Promptuna "Örnek:" yazıp somut bir şablon eklersen yapay zekâ seni çok daha net anlar.'
+            : "Örnek kelimesini eklemişsin ancak şablonun biraz kısa kaldı. Bir cümle daha detay ekleyebilirsin."
+        };
+        if (n === 1) S.hints[id] = Math.max(S.hints[id] || 0, 1);
+        if (n >= 2) S.hints[id] = 2;
+        if (n >= 3) S.showSol[id] = true;
       }
 
-      if (count === 1) {
-        document.getElementById(`hint1-${taskId}`).classList.add("show");
-      } else if (count === 2) {
-        document.getElementById(`hint2-${taskId}`).classList.add("show");
-        solBtn.style.display = "inline-block";
-      } else if (count >= 3) {
-        solBtn.style.display = "inline-block";
-        showSolution(taskId);
-      }
+      saveState();
+      render();
     }
 
-    renderTasks();
-    updateProgress();
+    function openHint(id) {
+      S.hints[id] = Math.min(2, (S.hints[id] || 0) + 1);
+      saveState();
+      render();
+    }
+
+    function openSolution(id) {
+      S.showSol[id] = true;
+      saveState();
+      render();
+    }
+
+    function applySolution(id) {
+      const u = HAFTA6_DATA.uygulamalar.find((x) => x.id === id);
+      S.drafts[id] = u.cozum;
+      saveState();
+      evaluateTask(id);
+    }
+
+    function resetProgress() {
+      S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      render();
+    }
+
+    function updateHeader() {
+      document.getElementById("userChip").textContent = S.user.ad || "Misafir Öğrenci";
+    }
+
+    function render() {
+      updateHeader();
+      const views = {
+        ana: viewAna,
+        mod: viewModuller,
+        h6: viewHafta6,
+        bas: viewBasarilar,
+        kil: viewKilavuz,
+        api: viewApi,
+        aya: viewAyarlar
+      };
+      document.getElementById("app").innerHTML = (views[currentPage] || viewAna)();
+    }
+
+    render();
   </script>
 </body>
 </html>
